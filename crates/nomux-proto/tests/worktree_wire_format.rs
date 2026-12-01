@@ -139,6 +139,7 @@ fn the_list_response_is_field_900_with_the_fields_of_a_worktree() {
         tool: String::new(),
         mark: WorktreeMark::Unspecified.into(),
         trash_id: String::new(),
+        changed_files: Some(0),
     };
     let worktree_bytes = [
         0x0a, 0x02, b'/', b'w', // field 1, bytes: path = "/w"
@@ -158,6 +159,7 @@ fn the_list_response_is_field_900_with_the_fields_of_a_worktree() {
         0x72, 0x04, b'.', b'e', b'n', b'v', // field 14, bytes: ignored_user_paths
         0x7a, 0x01, b'r', // field 15, bytes: locked_reason = "r"
         0x82, 0x01, 0x01, b'x', // field 16, bytes: facts_unavailable_reason = "x"
+        0xa0, 0x01, 0x00, // field 20, varint: changed_files = 0, present
     ];
     assert_eq!(worktree.encode_to_vec(), worktree_bytes);
 
@@ -218,6 +220,7 @@ fn the_payloads_of_the_method_worktree_facts_have_the_expected_bytes() {
         merged_by: WorktreeMergedBy::Tree.into(),
         ignored_paths: vec!["t/".to_owned()],
         ignored_paths_truncated: true,
+        changed_files: Some(0),
     };
     let facts_bytes = [
         0x0a, 0x02, b'/', b'w', // field 1, bytes: path = "/w"
@@ -238,6 +241,7 @@ fn the_payloads_of_the_method_worktree_facts_have_the_expected_bytes() {
         0x80, 0x01, 0x02, // field 16, varint: merged_by = TREE
         0x8a, 0x01, 0x02, b't', b'/', // field 17, bytes: ignored_paths = ["t/"]
         0x90, 0x01, 0x01, // field 18, varint: ignored_paths_truncated = true
+        0x98, 0x01, 0x00, // field 19, varint: changed_files = 0, present
     ];
     assert_eq!(facts.encode_to_vec(), facts_bytes);
 
@@ -249,7 +253,7 @@ fn the_payloads_of_the_method_worktree_facts_have_the_expected_bytes() {
     let mut expected = vec![
         0x0a, 0x01, b'm', // field 1, bytes: base_branch = "m"
         0x10, 0x04, // field 2, varint: last_fetch_at_ms = 4
-        0x1a, 0x2f, // field 3: one worktree
+        0x1a, 0x32, // field 3: one worktree
     ];
     expected.extend(facts_bytes);
     assert_eq!(response.encode_to_vec(), expected);

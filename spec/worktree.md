@@ -241,6 +241,7 @@ The git extension `nomux.git` has the method `worktree_facts`. The argument is a
 - A linked worktree whose directory is not in the approved directories of the extension has `error`, and of its facts only the fields before `error`. These fields come from the common git directory, which is in the repository.
 - The extension reads the repository and writes nothing: no object, no index, no lock and no reference. It starts no `git` process and opens no network connection. As `git status` and `git merge-tree` do, the status and the merge in memory can run a filter or a merge driver that the configuration of the repository names, for example the filter of Git LFS.
 - `ignored_paths` has each ignored path of the worktree that git would list with `git status --ignored`: a directory whose content is all ignored and has no tracked file is one path that ends with `/`. The daemon classifies these paths with its build-output rules.
+- `changed_files` is the number of staged, unstaged, untracked and conflicted files that are not ignored. A clean worktree has 0. A worktree with `error` has no `changed_files`. The daemon copies the value to `WorktreeInfo.changed_files` and sets none when `error` is not empty or the facts are not known.
 - `base_branch` is the base branch that the user set in the settings of the daemon. The extension uses it in place of the rule of [Merge rules](#merge-rules) when the branch exists: first as a remote-tracking branch, then as a local branch.
 
 ## The changes of git

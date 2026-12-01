@@ -91,6 +91,9 @@ message WorktreeFacts {
   repeated string ignored_paths = 17;
   // True when the worktree has more ignored paths than `ignored_paths`.
   bool ignored_paths_truncated = 18;
+  // The number of staged, unstaged, untracked and conflicted files that are
+  // not ignored. 0 for a clean worktree. Absent when `error` is not empty.
+  optional uint32 changed_files = 19;
 }
 
 // The argument of the method `worktree_move_to_trash`: moves the directory

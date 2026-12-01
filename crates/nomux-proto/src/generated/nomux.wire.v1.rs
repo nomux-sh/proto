@@ -2339,6 +2339,11 @@ pub struct WorktreeInfo {
     /// place. Empty otherwise.
     #[prost(string, tag = "19")]
     pub trash_id: ::prost::alloc::string::String,
+    /// The number of changed files: `WorktreeFacts.changed_files`. 0 when the
+    /// Worktree has no changes. Absent when the daemon does not know the git
+    /// facts of the Worktree.
+    #[prost(uint32, optional, tag = "20")]
+    pub changed_files: ::core::option::Option<u32>,
 }
 /// The Worktrees of one Project.
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -3777,6 +3782,10 @@ pub struct WorktreeFacts {
     /// True when the worktree has more ignored paths than `ignored_paths`.
     #[prost(bool, tag = "18")]
     pub ignored_paths_truncated: bool,
+    /// The number of staged, unstaged, untracked and conflicted files that are
+    /// not ignored. 0 for a clean worktree. Absent when `error` is not empty.
+    #[prost(uint32, optional, tag = "19")]
+    pub changed_files: ::core::option::Option<u32>,
 }
 /// The argument of the method `worktree_move_to_trash`: moves the directory
 /// of a linked worktree to the trash place and locks it.

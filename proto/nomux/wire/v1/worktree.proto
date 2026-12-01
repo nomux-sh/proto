@@ -231,6 +231,10 @@ message WorktreeInfo {
   // The identifier of the trash entry when the Worktree is in the trash
   // place. Empty otherwise.
   string trash_id = 19;
+  // The number of changed files: `WorktreeFacts.changed_files`. 0 when the
+  // Worktree has no changes. Absent when the daemon does not know the git
+  // facts of the Worktree.
+  optional uint32 changed_files = 20;
 }
 
 // The Worktrees of one Project.

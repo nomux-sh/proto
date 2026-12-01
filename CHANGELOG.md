@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [git-cliff](https://git-cliff.org) writes this file from the commit subjects.
 To see the changes that are not in a version, run `git cliff --unreleased`.
 
+## [0.16.0] - 2026-12-01
+
+### Added
+
+- Add the number of changed files to the facts of a worktree
+
+### Documentation
+
+- Give the failed code to a restore whose directory exists
 ## [0.15.0] - 2026-11-26
 
 ### Added
